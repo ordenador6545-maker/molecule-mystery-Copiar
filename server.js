@@ -15,7 +15,7 @@ const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: process.env.CORS_ORIGIN || '*' } });
 const rooms = new Map();
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
 app.get('/health', (_req, res) => res.json({ ok: true, service: 'molecule-mystery-multiplayer' }));
 
 function shuffle(list) {
